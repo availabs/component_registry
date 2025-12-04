@@ -3,7 +3,7 @@ import React, {useEffect, useId, useState} from "react"
 import {isJson} from "../utils/macros.jsx";
 import {RenderCalloutBox} from "./components/RenderCalloutBox.jsx";
 import {ButtonSelector} from "../shared/buttonSelector.jsx";
-import { dmsDataTypes } from "~/modules/dms/src"
+import { dmsColumnTypes } from "~/modules/dms/src"
 import get from "lodash/get.js";
 import {pgEnv} from "../utils";
 import {useFalcor} from "~/modules/avl-falcor";
@@ -169,7 +169,7 @@ const Edit = ({value, onChange}) => {
         geoAttribute?.name && setGeoAttribute(geoAttribute?.name);
     }, [dataSources, dataSource]);
 
-    const LexicalComp = dmsDataTypes.lexical.EditComp;
+    const LexicalComp = dmsColumnTypes.lexical.EditComp;
 
     useEffect(() => {
         async function load(){
@@ -277,7 +277,7 @@ const View = ({value}) => {
         (dataOrValue?.root?.children?.length === 0)
     ) return null;
 
-    const LexicalComp = dmsDataTypes.lexical.ViewComp;
+    const LexicalComp = dmsColumnTypes.lexical.ViewComp;
     return (
         <div>
             <LexicalComp value={dataOrValue} bgColor={data?.bgColor} />

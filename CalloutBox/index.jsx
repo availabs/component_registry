@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from "react"
 import {isJson} from "../utils/macros.jsx";
-import { dmsDataTypes } from "~/modules/dms/src"
+import { dmsColumnTypes } from "~/modules/dms/src"
 import {RenderColorPicker} from "../shared/colorPickerSimple.jsx";
 
 export const RenderCalloutBox = ({text = {}, backgroundColor, ...rest}) => {
@@ -26,7 +26,7 @@ const Edit = ({value, onChange}) => {
         onChange(JSON.stringify({bgColor, text}))
     }, [bgColor, text])
 
-    const LexicalComp = dmsDataTypes.lexical.EditComp;
+    const LexicalComp = dmsColumnTypes.lexical.EditComp;
 
     return (
         <div className='w-full'>
@@ -57,7 +57,7 @@ const View = ({value}) => {
         (dataOrValue?.root?.children?.length === 0)
     ) return <div className='h-6' />;
 
-    const LexicalComp = dmsDataTypes.lexical.ViewComp;
+    const LexicalComp = dmsColumnTypes.lexical.ViewComp;
     return (
         <div>
             <LexicalComp value={dataOrValue} bgColor={data?.bgColor} />
